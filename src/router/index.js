@@ -1,0 +1,36 @@
+import { createRouter, createWebHistory } from 'vue-router'
+import Login from '../views/Login.vue'
+import Dashboard from '../views/Dashboard.vue'
+import User from '../views/Users.vue'
+
+const routes = [
+  //{ path: '/', name: 'Home', component: () => import('../views/Dashboard.vue') },
+  { path: '/login', name: 'Login', component: Login },
+  { path: '/dashboard', name: 'Dashboard', component: Dashboard, meta: { requiresAuth: true } },
+  { path: '/users', name: 'Users', component: User, meta: { requiresAuth: true } },
+  /*{ path: '/estudiantes', name: 'Estudiantes', component: () => import('../views/Estudiantes.vue') },
+  { path: '/docentes', name: 'Docentes', component: () => import('../views/Docentes.vue') },
+  { path: '/cursos', name: 'Cursos', component: () => import('../views/Cursos.vue') },
+  { path: '/grados', name: 'Grados', component: () => import('../views/Grados.vue') },
+  { path: '/calificaciones', name: 'Calificaciones', component: () => import('../views/Calificaciones.vue') },
+  { path: '/asistencia', name: 'Asistencia', component: () => import('../views/Asistencia.vue') },
+  { path: '/horarios', name: 'Horarios', component: () => import('../views/Horarios.vue') },
+  { path: '/evaluaciones', name: 'Evaluaciones', component: () => import('../views/Evaluaciones.vue') },*/
+]
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes,
+})
+
+router.beforeEach((to, from, next) => {
+  const token = localStorage.getItem('token')
+  if (to.meta.requiresAuth && !token) {
+    next('/login')
+  } else {
+    next()
+  }
+})
+
+
+export default router
