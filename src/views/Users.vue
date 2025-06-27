@@ -1,81 +1,118 @@
 <template>
-  <v-container>
-    <v-card>
-      <v-card-title>
-        Usuarios
-        <v-spacer />
-        <v-btn color="primary" @click="openDialog()">Nuevo Usuario</v-btn>
+  <v-container class="pa-2">
+    <v-card class="rounded-lg" elevation="1" variant="flat">
+      <v-card-title class="d-flex justify-space-between align-center">
+        <h3 class="text-h6 text-medium-emphasis">Usuarios</h3>
+        <v-btn color="primary" variant="tonal" @click="openDialog()">
+          <v-icon start>mdi-plus</v-icon>
+          Nuevo Usuario
+        </v-btn>
       </v-card-title>
 
       <v-data-table
-        :headers="headers"
-        :items="usuarios"
-        item-value="id"
-        class="elevation-1"
-      >
-        <template #item.actions="{ item }">
-          <v-btn icon @click="openDialog(item)">
-            <v-icon>mdi-pencil</v-icon>
-          </v-btn>
-          <v-btn icon @click="deleteUsuario(item)">
-            <v-icon color="red">mdi-delete</v-icon>
-          </v-btn>
-        </template>
+  :headers="headers"
+  :items="usuarios"
+  item-value="id"
+  class="elevation-0"
+  density="comfortable"
+  :items-per-page="5"
+  :page.sync="page"
+  :items-per-page-options="[5, 10, 25]"
+  show-current-page
+>
+  <template #item.actions="{ item }">
+    <v-btn
+      size="small"
+      variant="outlined"
+      color="primary"
+      class="me-2"
+      @click="openDialog(item)"
+    >
+      <v-icon start>mdi-pencil</v-icon> Editar
+    </v-btn>
+    <v-btn
+      size="small"
+      variant="outlined"
+      color="error"
+      @click="deleteUsuario(item)"
+    >
+      <v-icon start>mdi-delete</v-icon> Eliminar
+    </v-btn>
+  </template>
       </v-data-table>
+
     </v-card>
 
-    <!-- Diálogo de formulario -->
-    <v-dialog v-model="dialog" max-width="500px">
-      <v-card>
-        <v-card-title>{{ editMode ? 'Editar Usuario' : 'Nuevo Usuario' }}</v-card-title>
-        <v-card-text>
+    <!-- Diálogo -->
+    <v-dialog v-model="dialog" max-width="500px" persistent transition="dialog-transition">
+      <v-card class="rounded-lg elevation-1">
+        <!-- Título -->
+        <v-card-title class="text-h6 text-medium-emphasis px-4 pt-4 pb-2">
+          {{ editMode ? 'Editar Usuario' : 'Nuevo Usuario' }}
+        </v-card-title>
+        <v-divider />
+
+        <!-- Formulario -->
+        <v-card-text class="px-4 pt-4 pb-2">
           <v-form ref="formRef" v-model="formValid">
             <v-text-field
               v-model="form.name"
               label="Nombre"
+              density="comfortable"
+              variant="outlined"
+              class="mb-3"
               :rules="[rules.required]"
-              required
             />
             <v-text-field
               v-model="form.email"
               label="Correo"
+              density="comfortable"
+              variant="outlined"
+              class="mb-3"
               :rules="[rules.required, rules.email]"
-              required
             />
             <v-select
               v-model="form.role"
               :items="['admin', 'docente', 'estudiante']"
               label="Rol"
+              density="comfortable"
+              variant="outlined"
+              class="mb-3"
               :rules="[rules.required]"
-              required
             />
             <v-text-field
               v-if="!editMode"
               v-model="form.password"
               label="Contraseña"
               type="password"
+              density="comfortable"
+              variant="outlined"
+              class="mb-1"
               :rules="[rules.required, rules.min(6)]"
-              required
             />
           </v-form>
-
         </v-card-text>
-        <v-card-actions>
-          <v-btn color="blue darken-1" text @click="dialog = false">Cancelar</v-btn>
+
+        <!-- Acciones -->
+        <v-card-actions class="px-4 pb-4 justify-end">
+          <v-btn variant="text" color="secondary" @click="dialog = false">
+            Cancelar
+          </v-btn>
           <v-btn
-            color="blue darken-1"
-            text
+            color="primary"
+            variant="flat"
             :disabled="!formValid"
             @click="saveUsuario()"
           >
             Guardar
           </v-btn>
-
         </v-card-actions>
       </v-card>
     </v-dialog>
+    <!-- Fin del diálogo -->
   </v-container>
 </template>
+
 
 <script setup>
 import { ref, onMounted } from 'vue'

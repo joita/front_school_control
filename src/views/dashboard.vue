@@ -22,6 +22,10 @@
           <v-list-item-icon><v-icon>mdi-account-group</v-icon></v-list-item-icon>
           <v-list-item-title v-if="!isCollapsed">Estudiantes</v-list-item-title>
         </v-list-item>
+        <v-list-item link :to="{ name: 'Users' }">
+          <v-list-item-icon><v-icon>mdi-account</v-icon></v-list-item-icon>
+          <v-list-item-title v-if="!isCollapsed">Usuarios</v-list-item-title>
+        </v-list-item>
 
         <v-list-item link @click="handleLogout">
           <v-list-item-icon><v-icon>mdi-logout</v-icon></v-list-item-icon>
@@ -41,24 +45,7 @@
       </v-toolbar>
 
       <v-container fluid class="pa-6">
-        <v-row>
-          <v-col cols="12">
-            <h2 class="text-h5 mb-4">Bienvenido, {{ user?.name }}</h2>
-          </v-col>
-
-          <!-- Tarjeta de estadística -->
-          <v-col cols="12" sm="6" md="4">
-            <v-card elevation="2" class="pa-4">
-              <div class="d-flex align-center justify-space-between">
-                <div>
-                  <h3 class="text-h6 font-weight-medium">Alumnos registrados</h3>
-                  <p class="text-h4 font-weight-bold">{{ totalAlumnos }}</p>
-                </div>
-                <v-icon size="48" color="primary">mdi-account-school</v-icon>
-              </div>
-            </v-card>
-          </v-col>
-        </v-row>
+        <router-view />
       </v-container>
     </v-main>
   </v-app>

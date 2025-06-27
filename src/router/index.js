@@ -1,13 +1,21 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Login from '../views/Login.vue'
-import Dashboard from '../views/Dashboard.vue'
+import Dashboard from '../views/dashboard.vue'
 import User from '../views/Users.vue'
+import Panel from '../views/panel.vue'
 
 const routes = [
   //{ path: '/', name: 'Home', component: () => import('../views/Dashboard.vue') },
   { path: '/login', name: 'Login', component: Login },
-  { path: '/dashboard', name: 'Dashboard', component: Dashboard, meta: { requiresAuth: true } },
-  { path: '/users', name: 'Users', component: User, meta: { requiresAuth: true } },
+  { path: '/dashboard', 
+    name: 'Dashboard', 
+    component: Dashboard, 
+    meta: { requiresAuth: true },
+    children: [
+      { path: '', name: 'Panel', component: Panel, meta: { requiresAuth: true } },
+      { path: '/users', name: 'Users', component: User, meta: { requiresAuth: true } }
+    ]
+  },
   /*{ path: '/estudiantes', name: 'Estudiantes', component: () => import('../views/Estudiantes.vue') },
   { path: '/docentes', name: 'Docentes', component: () => import('../views/Docentes.vue') },
   { path: '/cursos', name: 'Cursos', component: () => import('../views/Cursos.vue') },
