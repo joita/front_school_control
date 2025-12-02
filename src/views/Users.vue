@@ -2,43 +2,43 @@
   <v-container class="pa-2">
     <v-card class="rounded-lg" elevation="1" variant="flat">
       <v-card-title class="d-flex justify-space-between align-center">
-        <h3 class="text-h6 text-medium-emphasis">Usuarios</h3>
+        <h3 class="text-h6 text-medium-emphasis">Gestión de Usuarios</h3>
         <v-btn color="primary" variant="tonal" @click="openDialog()">
           <v-icon start>mdi-plus</v-icon>
-          Nuevo Usuario
+            Nuevo Usuario
         </v-btn>
       </v-card-title>
 
       <v-data-table
-  :headers="headers"
-  :items="usuarios"
-  item-value="id"
-  class="elevation-0"
-  density="comfortable"
-  :items-per-page="5"
-  :page.sync="page"
-  :items-per-page-options="[5, 10, 25]"
-  show-current-page
->
-  <template #item.actions="{ item }">
-    <v-btn
-      size="small"
-      variant="outlined"
-      color="primary"
-      class="me-2"
-      @click="openDialog(item)"
-    >
-      <v-icon start>mdi-pencil</v-icon> Editar
-    </v-btn>
-    <v-btn
-      size="small"
-      variant="outlined"
-      color="error"
-      @click="deleteUsuario(item)"
-    >
-      <v-icon start>mdi-delete</v-icon> Eliminar
-    </v-btn>
-  </template>
+        :headers="headers"
+        :items="usuarios"
+        item-value="id"
+        class="elevation-0"
+        density="comfortable"
+        :items-per-page="5"
+        :page.sync="page"
+        :items-per-page-options="[5, 10, 25]"
+        show-current-page
+      >
+        <template #item.actions="{ item }">
+          <v-btn
+            size="small"
+            variant="outlined"
+            color="primary"
+            class="me-2"
+            @click="openDialog(item)"
+          >
+            <v-icon start>mdi-pencil</v-icon> Editar
+          </v-btn>
+          <v-btn
+            size="small"
+            variant="outlined"
+            color="error"
+            @click="deleteUsuario(item)"
+          >
+            <v-icon start>mdi-delete</v-icon> Eliminar
+          </v-btn>
+        </template>
       </v-data-table>
 
     </v-card>

@@ -3,6 +3,10 @@ import Login from '../views/Login.vue'
 import Dashboard from '../views/dashboard.vue'
 import User from '../views/Users.vue'
 import Panel from '../views/panel.vue'
+import Estudiantes from '../views/Estudiantes.vue'
+import Docentes from '../views/Docentes.vue'
+import Grados from '../views/Grados.vue'
+import Niveles from '../views/Niveles.vue'
 
 const routes = [
   //{ path: '/', name: 'Home', component: () => import('../views/Dashboard.vue') },
@@ -12,12 +16,16 @@ const routes = [
     component: Dashboard, 
     meta: { requiresAuth: true },
     children: [
-      { path: '', name: 'Panel', component: Panel, meta: { requiresAuth: true } },
-      { path: '/users', name: 'Users', component: User, meta: { requiresAuth: true } }
+      { path: '', name: 'DashPanel', component: Panel, meta: { requiresAuth: true } },
+      { path: '/panel', name: 'Panel', component: Panel, meta: { requiresAuth: true } },
+      { path: '/users', name: 'Users', component: User, meta: { requiresAuth: true } },
+      { path: '/estudiantes', name: 'Estudiantes', component: Estudiantes, meta: { requiresAuth: true } },
+      { path: '/docentes', name: 'Docentes', component: Docentes, meta: { requiresAuth: true } },
+      { path: '/grados', name: 'Grados', component: Grados, meta: { requiresAuth: true } },
+      { path: '/niveles', name: 'Niveles', component: Niveles, meta: { requiresAuth: true } },
     ]
   },
-  /*{ path: '/estudiantes', name: 'Estudiantes', component: () => import('../views/Estudiantes.vue') },
-  { path: '/docentes', name: 'Docentes', component: () => import('../views/Docentes.vue') },
+  /*
   { path: '/cursos', name: 'Cursos', component: () => import('../views/Cursos.vue') },
   { path: '/grados', name: 'Grados', component: () => import('../views/Grados.vue') },
   { path: '/calificaciones', name: 'Calificaciones', component: () => import('../views/Calificaciones.vue') },
