@@ -7,6 +7,9 @@ import Estudiantes from '../views/Estudiantes.vue'
 import Docentes from '../views/Docentes.vue'
 import Grados from '../views/Grados.vue'
 import Niveles from '../views/Niveles.vue'
+import Materias from '../views/Materias.vue'
+import Plan from '../views/Plan.vue'
+import Empresas from '../views/Empresas.vue'
 
 const routes = [
   //{ path: '/', name: 'Home', component: () => import('../views/Dashboard.vue') },
@@ -23,6 +26,9 @@ const routes = [
       { path: '/docentes', name: 'Docentes', component: Docentes, meta: { requiresAuth: true } },
       { path: '/grados', name: 'Grados', component: Grados, meta: { requiresAuth: true } },
       { path: '/niveles', name: 'Niveles', component: Niveles, meta: { requiresAuth: true } },
+      { path: '/materias', name: 'Materias', component: Materias, meta: { requiresAuth: true } },
+      { path: '/plan', name: 'Plan', component: Plan, meta: { requiresAuth: true } },
+      { path: '/empresas', name: 'Empresas', component: Empresas, meta: { requiresAuth: true } },
     ]
   },
   /*

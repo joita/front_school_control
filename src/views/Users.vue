@@ -141,11 +141,11 @@ const form = ref({
 })
 
 const headers = [
-  { text: 'ID', value: 'id' },
-  { text: 'Nombre', value: 'name' },
-  { text: 'Correo', value: 'email' },
-  { text: 'Rol', value: 'role' },
-  { text: 'Acciones', value: 'actions', sortable: false },
+  { title: 'ID', value: 'id' },
+  { title: 'Nombre', value: 'name' },
+  { title: 'Correo', value: 'email' },
+  { title: 'Rol', value: 'role' },
+  { title: 'Acciones', value: 'actions', sortable: false },
 ]
 
 function loadUsuarios() {

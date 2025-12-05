@@ -60,6 +60,29 @@
         >
           <v-list-item-title v-if="!isCollapsed">Niveles</v-list-item-title>
         </v-list-item>
+
+        <v-list-item
+          link
+          :to="{ name: 'Materias' }"
+          prepend-icon="mdi-book"
+        >
+          <v-list-item-title v-if="!isCollapsed">Materias</v-list-item-title>
+        </v-list-item>
+
+        <v-list-item
+          link
+          :to="{ name: 'Plan' }"
+          prepend-icon="mdi-finance"
+        >
+          <v-list-item-title v-if="!isCollapsed">Plan de Estudios</v-list-item-title>
+        </v-list-item>
+        <v-list-item
+          link
+          :to="{ name: 'Empresas' }"
+          prepend-icon="mdi-office-building-cog"
+        >
+          <v-list-item-title v-if="!isCollapsed">Empresas</v-list-item-title>
+        </v-list-item>
         
         <v-divider class="pb-7"></v-divider>
         

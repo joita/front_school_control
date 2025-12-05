@@ -142,16 +142,16 @@ const form = ref({
 })
 
 const headers = [
-  { text: "ID", value: "id" },
-  { text: 'Matrícula', value: 'clave_trabajador' },
-  { text: 'Nombres', value: 'primer_nombre' },
-  { text: 'Apellido Paterno', value: 'apellido_paterno' },
-  { text: 'Apellido Materno', value: 'apellido_materno' },
-  { text: 'RFC', value: 'rfc' },
-  { text: 'CURP', value: 'curp' },
-  { text: 'NSS', value: 'nss' },
-  { text: 'Cédula Profesional', value: 'cedula_profesional' },
-  { text: 'Acciones', value: 'actions', sortable: false },
+  { title: "ID", value: "id" },
+  { title: 'Matrícula', value: 'clave_trabajador' },
+  { title: 'Nombres', value: 'primer_nombre' },
+  { title: 'Apellido Paterno', value: 'apellido_paterno' },
+  { title: 'Apellido Materno', value: 'apellido_materno' },
+  { title: 'RFC', value: 'rfc' },
+  { title: 'CURP', value: 'curp' },
+  { title: 'NSS', value: 'nss' },
+  { title: 'Cédula Profesional', value: 'cedula_profesional' },
+  { title: 'Acciones', value: 'actions', sortable: false },
 ]
 
 function loadDocentes(){

@@ -126,14 +126,14 @@ const form = ref({
 })
 
 const headers = [
-  { text: "ID", value: "id" },
-  { text: "Nombre", value: "primer_nombre" },
-  { text: "Matricula", value: "matricula" },
-  { text: "CURP", value: "curp" },
-  { text: "Apellido Paterno", value: "apellido_parterno" },
-  { text: "Apellido Materno", value: "apellido_materno" },
-  { text: "Grado", value: "grado" },
-  { text: "Acciones", value: "actions", sortable: false },
+  { title: "ID", key: "id" },
+  { title: "Nombre", value: "primer_nombre" },
+  { title: "Matricula", value: "matricula" },
+  { title: "CURP", value: "curp" },
+  { title: "Apellido Paterno", value: "apellido_paterno" },
+  { title: "Apellido Materno", value: "apellido_materno" },
+  { title: "Grado", value: "grado_id" },
+  { title: "Acciones", value: "actions", sortable: false },
 ]
 
 function loadEstudiantes() {

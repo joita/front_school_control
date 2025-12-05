@@ -104,10 +104,10 @@ const form = ref({
 })
 
 const headers = [
-    { text: 'ID', value: 'id' },
-    { text: 'Nombre', value: 'nombre' },
-    { text: 'Descripción', value: 'descripcion' },
-    { text: 'Acciones', value: 'actions', sortable: false },
+    { title: 'ID', value: 'id' },
+    { title: 'Nombre', value: 'nombre' },
+    { title: 'Descripción', value: 'descripcion' },
+    { title: 'Acciones', value: 'actions', sortable: false },
 ]
 
 function loadNiveles(){
