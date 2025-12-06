@@ -174,7 +174,7 @@ async function saveEstudiante() {
   const onSuccess = () => {
     dialog.value = false
     resetForm()
-    loadUsuarios()
+    loadEstudiantes()
   }
 
   if (editMode.value) {

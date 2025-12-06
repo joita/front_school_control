@@ -203,7 +203,7 @@ function saveMateria() {
             loadMaterias()
         }
         if (editMode.value) {
-            updateMateria(data).then(onSuccess)
+            updateMateria(data.id, data).then(onSuccess)
         } else {
             createMateria(data).then(onSuccess)
         }

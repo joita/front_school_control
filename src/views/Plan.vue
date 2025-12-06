@@ -157,7 +157,7 @@ async function savePlan() {
         descripcion: form.value.descripcion
     }
     if (editMode.value) {
-        await updatePlan(data)
+        await updatePlan(data.id, data)
     } else {
         await createPlan(data)
     }

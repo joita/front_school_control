@@ -1,13 +1,17 @@
 <template>
   <v-container class="pa-2">
     <v-card class="rounded-lg" elevation="1" variant="flat">
-      <v-card-title>Bienvenido {{ user?.name }} Panel de Control</v-card-title>
+      <v-card-title>
+        <h3 class="text-h6 text-medium-emphasis">
+          Bienvenido {{ user?.name }} al Panel de Control
+        </h3>
+      </v-card-title>
       <v-card-text>
-        Bienvenido al panel de control. Aquí puedes ver un resumen de las estadísticas principales.
+       Aquí puedes ver un resumen de las estadísticas principales.
       </v-card-text>
       <v-row>
         <!-- Tarjeta de estadística -->
-        <v-col cols="12" sm="6" md="4">
+        <v-col cols="12" sm="6" md="4" class="pa-8">
           <v-card elevation="2" class="pa-4">
             <div class="d-flex align-center justify-space-between">
               <div>
@@ -18,6 +22,7 @@
             </div>
           </v-card>
         </v-col>
+        
       </v-row>
     </v-card>
   </v-container>
@@ -25,14 +30,22 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
+import { getUser } from '@/services/auth'
+import { getNumberOfEstudiantes } from '@/services/estudiantes'
 
 const user = ref(null)
 const totalAlumnos = ref(0)
 const router = useRouter()
 
+async function loadDashboardData(){
+  totalAlumnos.value = await getNumberOfEstudiantes().then(res => res.data)
+}
+
+
 onMounted(async () => {
   try {
-    totalAlumnos.value = 100 // Simulación de total de alumnos
+    await loadDashboardData()
+    user.value = await getUser()
   } catch (e) {
     router.push('/login')
   }

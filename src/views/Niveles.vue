@@ -115,6 +115,7 @@ function loadNiveles(){
 }
 
 function openDialog(nivel = null) {
+    dialog.value = true
     if (nivel) {
         editMode.value = true
         form.value = { ...nivel }
@@ -125,8 +126,8 @@ function openDialog(nivel = null) {
             nombre: '',
             descripcion: ''
         }
+        resetForm()
     }
-    dialog.value = true
 }
 
 function resetForm() {
@@ -154,7 +155,7 @@ async function saveEstudiante() {
         loadNiveles()
     }
     if (editMode.value) {
-        updateNivel(data).then(onSuccess)
+        updateNivel(data.id, data).then(onSuccess)
     } else {
         createNivel(data).then(onSuccess)
     }

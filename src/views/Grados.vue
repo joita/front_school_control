@@ -120,7 +120,7 @@ const headers = [
   { title: 'Nombre', value: 'nombre' },
   { title: 'Descripción', value: 'descripcion' },
   { title: 'Orden', value: 'orden' },
-  { title: 'Nivel Educativo', value: 'nivel_educativo' },
+  { title: 'Nivel Educativo', value: 'nivel_educativo_id' },
   { title: 'Acciones', value: 'actions', sortable: false },
 ]
 
