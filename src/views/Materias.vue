@@ -83,11 +83,15 @@
                 variant="outlined"
                 class="mb-3"
                 v-model="form.semestre" label="Semestre" :rules="[rules.required]"/>
-                <v-text-field 
+                <v-combobox
+                :items="planes"
+                item-value="value"
+                item-title="text"
                 density="comfortable"
                 variant="outlined"
                 class="mb-3"
-                v-model="form.plan_estudios_id" label="Plan de Estudios" :rules="[rules.required]"/>
+                v-model="form.plan_estudios_id" label="Plan de Estudios" :rules="[rules.required]">
+                </v-combobox>
             </v-form>
             </v-card-text>
             <v-card-actions>
@@ -111,6 +115,10 @@ import {
     deleteMateria as apiDeleteMateria
 } from "@/services/materias"
 
+import {
+    getPlanes
+} from "@/services/plan"
+
 const rules = {
     required: v=> !!v || 'Este campo es obligatorio'
 }
@@ -130,6 +138,7 @@ const form = ref({
     semestre: '',
     plan_estudios_id: ''
 })
+const planes = ref([])
 
 const headers = [
     { title: 'ID', value: 'id' },
@@ -146,6 +155,11 @@ const headers = [
 function loadMaterias(){
     getMaterias().then(res => {
         materias.value =  res.data
+    })
+}
+function loadPlanes() {
+    getPlanes().then(res => {
+        planes.value = res.data.map(plan => ({ text: plan.nombre, value: plan.id }))
     })
 }
 
@@ -196,7 +210,7 @@ function saveMateria() {
             tipo: form.value.tipo,
             creditos: form.value.creditos,
             semestre: form.value.semestre,
-            plan_estudios_id: form.value.plan_estudios_id
+            plan_estudios_id: form.value.plan_estudios_id.value
         }
         const onSuccess = () => {
             dialog.value = false
@@ -218,9 +232,8 @@ function saveMateria() {
 }
 
 
-
-
-
-
-onMounted(loadMaterias)
+onMounted(()=>{
+    loadMaterias()
+    loadPlanes()
+})
 </script>

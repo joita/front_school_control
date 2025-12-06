@@ -69,11 +69,15 @@
               variant="outlined"
               class="mb-3"
               v-model="form.orden" label="Orden" :rules="[rules.required]"/>
-              <v-text-field
+              <v-combobox
               density="comfortable"
               variant="outlined"
               class="mb-3"
-              v-model="form.nivel_educativo" label="Nivel Educativo" :rules="[rules.required]"/>
+              :items="nivelesEducativos"
+              item-value="value"
+              item-title="text"
+              v-model="form.nivel_educativo" label="Nivel Educativo" :rules="[rules.required]">
+              </v-combobox>
           </v-form>
         </v-card-text>
         <v-card-actions>
@@ -97,6 +101,10 @@ import {
     updateGrado, 
     deleteGrado as apiDeleteGrado 
 } from '@/services/grados'
+import {
+    getNiveles
+} from "@/services/niveles"
+
 const rules = {
   required: v => !!v || 'Este campo es obligatorio',
   min: l => v => (v && v.length >= l) || `Mínimo ${l} caracteres`,
@@ -114,6 +122,7 @@ const form = ref({
   orden: '',
   nivel_educativo: ''
 })
+const nivelesEducativos = ref([])
 
 const headers = [
   { title: 'ID', value: 'id' },
@@ -126,6 +135,12 @@ const headers = [
 
 function loadGrados(){
     getGrados().then((res) => (grados.value = res.data))
+}
+
+function loadNivelesEducativos() {
+    getNiveles().then((res) => {
+        nivelesEducativos.value = res.data.map(nivel => ({ text: nivel.nombre, value: nivel.id }))
+    })
 }
 
 function openDialog(grado = null) {
@@ -168,7 +183,7 @@ async function saveEstudiante() {
         nombre: form.value.nombre,
         descripcion: form.value.descripcion,
         orden: form.value.orden,
-        nivel_educativo_id: form.value.nivel_educativo
+        nivel_educativo_id: form.value.nivel_educativo.value
     }
     const onSuccess = () => {
         dialog.value = false
@@ -189,5 +204,8 @@ function deleteGrado(grado) {
 }
 
 
-onMounted(loadGrados)
+onMounted(() => {
+    loadGrados()
+    loadNivelesEducativos()
+})
 </script>

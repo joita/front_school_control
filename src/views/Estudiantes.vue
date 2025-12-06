@@ -78,11 +78,16 @@
               variant="outlined"
               class="mb-3"
               v-model="form.apellido_materno" label="Apellido Materno" :rules="[rules.required]"/>            
-            <v-text-field 
+            <v-combobox
               density="comfortable"
               variant="outlined"
               class="mb-3"
-              v-model="form.grado_id" label="Grado" :rules="[rules.required]"/>
+              item-value="value"
+              item-title="text"
+              v-model="form.grado_id" label="Grado" :rules="[rules.required]"
+              :items="grados"
+              >
+              </v-combobox>
           </v-form>
         </v-card-text>
         <v-card-actions>
@@ -106,6 +111,9 @@ import {
   updateEstudiante,
   deleteEstudiante as apiDeleteEstudiante,
 } from "@/services/estudiantes"
+import {
+  getGrados,
+} from "@/services/grados"
 const rules = {
   required: v => !!v || 'Este campo es obligatorio',
   min: l => v => (v && v.length >= l) || `Mínimo ${l} caracteres`,
@@ -124,6 +132,7 @@ const form = ref({
   apellido_materno: '', 
   grado_id: ''
 })
+const grados = ref([])
 
 const headers = [
   { title: "ID", key: "id" },
@@ -138,6 +147,13 @@ const headers = [
 
 function loadEstudiantes() {
   getEstudiantes().then((res) => (estudiantes.value = res.data))
+}
+
+function loadGrados() {
+  getGrados().then((res) => {
+    grados.value = res.data.map(grado => ({ text: grado.nombre, value: grado.id }))
+  })
+  console.log(grados.value)
 }
 
 function openDialog(estudiante = null) {
@@ -168,7 +184,7 @@ async function saveEstudiante() {
     primer_nombre: form.value.primer_nombre,
     apellido_paterno: form.value.apellido_paterno,
     apellido_materno: form.value.apellido_materno,
-    grado_id: form.value.grado_id
+    grado_id: form.value.grado_id.value
   }
 
   const onSuccess = () => {
@@ -190,5 +206,8 @@ function deleteEstudiante(estudiante) {
   }
 }
 
-onMounted(loadEstudiantes)
+onMounted(() => {
+  loadEstudiantes() 
+  loadGrados()
+})
 </script>
